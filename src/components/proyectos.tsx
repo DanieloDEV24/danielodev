@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react"
 import { motion, MotionConfig, type Variants } from "motion/react"
 import { ESTADOS_PROYECTOS } from "../Enums/enums"
 import mockup1 from "../assets/images/mockup-reservalo.webp"
@@ -91,9 +92,77 @@ const projects = [
  * Sección de proyectos. Al hacer scroll hasta ella, el título y cada card
  * entran desde abajo con fundido y se quedan quietos. Cada card se anima
  * cuando llega a pantalla (las de la segunda fila, al bajar).
+ * En pantallas pequeñas la lista es un carrusel horizontal con indicadores
+ * (píldora turquesa para la card activa y puntos para el resto).
  * MotionConfig respeta la preferencia "reducir movimiento" del sistema.
  */
 export const Proyectos = () => {
+    // Ref al <ul>: es el elemento que hace scroll horizontal en el carrusel
+    const listaRef = useRef<HTMLUListElement>(null)
+
+    // Posición de la card activa (la más cercana al borde izquierdo del carrusel)
+    const [activo, setActivo] = useState(0)
+
+    /**
+     * Actualiza la card activa al hacer scroll o cambiar el tamaño de la pantalla.
+     * En escritorio la lista no hace scroll, pero los indicadores están ocultos
+     * (display: none), así que este cálculo no tiene efecto visible.
+     */
+    useEffect(() => {
+        const lista = listaRef.current
+        if (!lista) return
+
+        const calcularActivo = () => {
+            const tarjetas = Array.from(lista.children) as HTMLElement[]
+
+            // Al llegar al final, la última queda activa (puede no alinearse al inicio)
+            const alFinal = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4
+            if (alFinal) {
+                setActivo(tarjetas.length - 1)
+                return
+            }
+
+            // Punto de referencia: borde izquierdo del ul + su padding lateral
+            const inicio = lista.getBoundingClientRect().left + (parseFloat(getComputedStyle(lista).paddingLeft) || 0)
+
+            // La card cuyo borde izquierdo queda más cerca del punto de referencia
+            let cercana = 0
+            let distanciaMin = Infinity
+            tarjetas.forEach((tarjeta, i) => {
+                const distancia = Math.abs(tarjeta.getBoundingClientRect().left - inicio)
+                if (distancia < distanciaMin) {
+                    distanciaMin = distancia
+                    cercana = i
+                }
+            })
+            setActivo(cercana)
+        }
+
+        calcularActivo()
+        lista.addEventListener("scroll", calcularActivo, { passive: true })
+        window.addEventListener("resize", calcularActivo)
+
+        // Limpieza al desmontar
+        return () => {
+            lista.removeEventListener("scroll", calcularActivo)
+            window.removeEventListener("resize", calcularActivo)
+        }
+    }, [])
+
+    /**
+     * irA
+     * Desplaza el carrusel hasta la card del indicador pulsado.
+     * Sin animación si el usuario ha pedido reducir movimiento.
+     */
+    const irA = (indice: number) => {
+        const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        listaRef.current?.children[indice]?.scrollIntoView({
+            behavior: reducir ? "auto" : "smooth",
+            inline: "start",
+            block: "nearest", // evita que la página salte en vertical
+        })
+    }
+
     return (
         <MotionConfig reducedMotion="user">
             <section className="proyectos" id="proyectos">
@@ -102,7 +171,7 @@ export const Proyectos = () => {
                     PROYEC<span>TOS.</span>
                 </motion.h2>
 
-                <ul className="grid-proyectos">
+                <ul className="grid-proyectos" ref={listaRef}>
                     {
                         projects.map((elemento, index) => (
                             // El retraso escalona las cards de una misma fila (3 columnas)
@@ -164,6 +233,22 @@ export const Proyectos = () => {
                         ))
                     }
                 </ul>
+
+                {/* Indicadores del carrusel: ocultos por CSS salvo en la media query (≤ 750px) */}
+                <div className="indicadores-carrusel">
+                    {
+                        projects.map((elemento, i) => (
+                            <button
+                                key={elemento.class}
+                                type="button"
+                                className={i === activo ? "punto activo" : "punto"} // la activa se ve como píldora
+                                onClick={() => irA(i)}
+                                aria-label={`Ir al proyecto ${elemento.titulo}`}
+                                aria-current={i === activo}
+                            />
+                        ))
+                    }
+                </div>
             </section>
         </MotionConfig>
     )

@@ -241,6 +241,12 @@
     }
 }
 
+@media screen and (max-width: 1325px) {
+    section.herramientas ul.contenedor-herramientas li:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
 @media screen and (max-width: 1316px) {
     header.header-principal nav {
         width: 65%;
@@ -382,6 +388,7 @@
     section.contacto .enlaces-contcato a {
         width: 45%;
     }
+    
 
 }
 
@@ -449,15 +456,6 @@
         height: 120px;
     }
 
-    section.sobreMi .cards {
-        flex-direction: column;
-        width: 100%;
-        gap: 2rem;
-    }
-
-    section.sobreMi .cards .card-dev, section.sobreMi .cards .card-docente {
-        width: 100%;
-    }
 }
 
 @media screen and (max-width: 1060px) {
@@ -629,6 +627,91 @@
         width: 11%;
         z-index: -2;
     }
+
+    section.sobreMi .cards {
+        flex-direction: column;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    section.sobreMi .cards .card-dev, section.sobreMi .cards .card-docente {
+        width: 100%;
+    }
+
+    section.sobreMi .cards .card-dev {
+        z-index: 1;
+        transform: rotate(-3deg) !important ;
+        padding-bottom: 3rem;
+        margin-top: 2rem;
+    }
+
+    section.sobreMi .cards .card-docente {
+        z-index: 2;
+        transform: rotate(3deg) !important ;
+        margin-top: -1rem;
+    }
+}
+
+@media screen and (max-width: 883px) {
+     .tabs-herramientas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 1rem;
+        border-radius: 999px;
+        background: #202124;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        width: 100%;
+    }
+
+    /** Pestaña inactiva */
+    .tabs-herramientas button {
+        padding: 0.75rem 0.2rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        opacity: 0.7;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+    }
+
+    /** Pestaña activa: píldora turquesa */
+    .tabs-herramientas button.on {
+        background: #2FF3D1;
+        color: #0A0B0C;
+        opacity: 1;
+    }
+
+    /** Solo se ve la categoría activa */
+    section.herramientas ul.contenedor-herramientas li:not(.on) {
+        display: none;
+    }
+
+    /** Chips alineados a la izquierda (tu regla de 500px los centraba) */
+    section.herramientas ul.contenedor-herramientas li .stacks-herramientas {
+        justify-content: flex-start;
+    }
+
+    /**
+     * Chips: ancho según el texto y aparición escalonada.
+     * Reinicia width/padding de tus reglas de 670px, 500px y 450px.
+     * --i lo pone el componente en cada chip (0, 1, 2…).
+     */
+    section.herramientas.herramientas ul.contenedor-herramientas.contenedor-herramientas li.on .stacks-herramientas span {
+        width: auto;
+        padding: 0.5rem 1.2rem;
+        animation: aparece-chip 0.35s ease both;
+        animation-delay: calc(var(--i) * 40ms);
+    }
+
+    @keyframes aparece-chip {
+        from { opacity: 0; transform: scale(0.85); }
+    }
 }
 
 @media screen and (max-width: 850px) {
@@ -784,6 +867,73 @@
 
 @media screen and (max-width: 766px) {
 
+           section.proyectos > ul.grid-proyectos {
+        --pad-seccion: 3rem;
+
+        display: flex;                         /* sustituye al grid de 4 columnas */
+        grid-template-columns: none;           /* anula la rejilla anterior */
+        grid-template-rows: none;              /* anula las filas heredadas del bloque de 1200px */
+        grid-template-areas: none;             /* anula las áreas pr1..pr6 */
+        flex-direction: row;
+        gap: var(--pad-seccion);                 /* espacio entre tarjetas */
+
+        overflow-x: auto;                      /* scroll horizontal */
+        scroll-snap-type: x mandatory;         /* cada tarjeta "encaja" al soltar */
+        scroll-padding-inline: var(--pad-seccion); /* el snap respeta el margen izquierdo */
+        -webkit-overflow-scrolling: touch;     /* inercia suave en iOS */
+        overscroll-behavior-x: contain;        /* evita que el gesto navegue hacia atrás */
+
+        /* A sangre: ocupa todo el ancho de la pantalla, sea cual sea el padding de la sección */
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: 0;
+
+        /* Aire arriba/abajo para la sombra; el lateral lo da --pad-seccion */
+        padding: 0.5rem var(--pad-seccion) 1.5rem;
+        box-sizing: border-box;
+
+        scrollbar-width: none;                 /* oculta barra en Firefox */
+    }
+
+    /** Oculta la barra en Chrome/Safari */
+    section.proyectos > ul.grid-proyectos::-webkit-scrollbar {
+        display: none;
+    }
+
+    /**
+     * Tarjeta dentro del carrusel.
+     * 82% de ancho: deja asomar la siguiente e invita a deslizar.
+     */
+    section.proyectos > ul.grid-proyectos li {
+        flex: 0 0 82%;
+        width: auto;                           /* el ancho lo marca flex-basis */
+        max-width: 550px;                      /* en tablets no se hacen enormes */
+        scroll-snap-align: start;              /* la tarjeta se alinea al inicio */
+        scroll-snap-stop: always;              /* no se salta tarjetas con un gesto fuerte */
+        grid-area: auto;                       /* ignora el grid-area de pr1..pr6 */
+    }
+
+    /**
+     * Última tarjeta: margen final propio.
+     * El padding derecho de un contenedor con scroll se pierde en algunos
+     * navegadores, así que el espacio de cierre se lo damos a la tarjeta.
+     */
+    section.proyectos > ul.grid-proyectos li:last-child {
+        margin-right: var(--pad-seccion);
+        scroll-snap-align: end;                /* la última queda completa */
+    }
+
+    .indicadores-carrusel {
+        display: flex;                 /* aquí aparecen */
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+        width: 100%;
+    }
+
+
     section.home {
         height: 110vh;   /* fallback navegadores antiguos */
         height: 110svh;  /* altura estable: Safari ya no corta el sello */
@@ -834,19 +984,6 @@
 }
 
 @media screen and (max-width: 750px) {
-   section.proyectos > ul.grid-proyectos {
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-        grid-template-rows: none;
-        grid-auto-rows: auto;
-        grid-template-areas: "pr1"
-                             "pr2"
-                             "pr3"
-                             "pr4"
-                             "pr5"
-                             "pr6";
-        gap: 2rem;
-    }
-
     section.proyectos > h2,
     section.sobreMi > h2,
     section.herramientas > h2,
@@ -967,7 +1104,17 @@
         width: 17%;
         z-index: -2;
     }
+
+    section.contacto {
+        padding-left: 0rem !important;
+        padding-right: 0rem !important;
+    }
+
+    section.contacto .contenedor-contacto {
+        border-radius: 30px 30px 0px 0px;
+    }
 }
+
 
 @media screen and (max-width: 600px) {
 
@@ -1024,6 +1171,12 @@
     header.header-principal nav.nav-movil.open {
         gap: 2.5rem;
     }
+
+    section.sobreMi .cards .card-docente {
+        z-index: 2;
+        transform: rotate(3deg) !important;
+        margin-top: -2.5rem;
+    }
 }
 
 @media screen and (max-width: 550px) {
@@ -1052,6 +1205,11 @@
         top: calc(50% - 69px);
         right: 8%;
         width: 15%;
+    }
+
+    section.proyectos > ul.grid-proyectos {
+        --pad-seccion: 2rem;
+    
     }
 
 }
@@ -1118,7 +1276,7 @@
     }
 
     section.herramientas ul.contenedor-herramientas li .stacks-herramientas span {
-        width: 32%;
+        width: 32% !important;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -1201,6 +1359,29 @@
     section.herramientas ul.contenedor-herramientas li .stacks-herramientas span {
         width: 100%;
         padding: .7rem 1rem;
+    }
+
+    section.proyectos > ul.grid-proyectos {
+        --pad-seccion: 1.5rem;
+    }
+
+    section.proyectos > ul.grid-proyectos li {
+        flex: 0 0 92%;
+        width: auto;
+        max-width: 550px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        grid-area: auto;
+    }
+
+    .footer-card {
+        margin-top: auto;
+        width: 100%;
+        padding-top: 0rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .75rem;
     }
 }
 
@@ -1326,6 +1507,21 @@
     header.header-principal {
         padding-left: 1rem;
         padding-right: 2rem;
+    }
+
+    section.herramientas ul.contenedor-herramientas li .stacks-herramientas span {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    section.proyectos > ul.grid-proyectos li p {
+        display: none;
+    }
+
+    section.proyectos > ul.grid-proyectos li {
+        padding: 1rem;
     }
 }
 

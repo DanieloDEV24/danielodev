@@ -488,7 +488,7 @@ section.proyectos > ul.grid-proyectos {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas: "pr1 pr1 pr2 pr3"
                        "pr4 pr5 pr6 pr6";
-  gap: 1.5rem;
+  gap: 1rem;
   padding: 0;
   margin: 0;
 }
@@ -1330,4 +1330,43 @@ header.header-principal nav.nav-movil.open span a, header.header-principal nav.n
     width: 100%;
     gap: 1rem;
   }
+}
+
+/** Indicadores del carrusel: ocultos por defecto (escritorio) */
+.indicadores-carrusel {
+    display: none;
+}
+
+/** Punto inactivo: círculo apagado (vale para tema oscuro y claro) */
+.indicadores-carrusel .punto {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.35);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease; /* la píldora se estira suave */
+}
+
+/** Punto activo: píldora turquesa */
+.indicadores-carrusel .punto.activo {
+    width: 36px;
+    background: #2FF3D1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .indicadores-carrusel .punto {
+        transition: none;
+    }
+}
+
+.tabs-herramientas {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.herramientas ul.contenedor-herramientas li .stacks-herramientas span {
+        animation: none !important;
+    }
 }
