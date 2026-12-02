@@ -25,6 +25,35 @@ const subida: Variants = {
 // Se dispara cuando el 20% del elemento es visible, solo una vez
 const viewport = { once: true, amount: 0.2 }
 
+/**
+ * Ancho a partir del cual las cards dejan de animarse.
+ * Debe coincidir con el breakpoint de tu CSS (766px).
+ */
+const QUERY_SIN_MOVIMIENTO = "(max-width: 766px)"
+
+/**
+ * useMediaQuery
+ * Devuelve true mientras la pantalla cumple la media query y se actualiza
+ * al redimensionar (por ejemplo, al girar el móvil).
+ * @param query Media query en formato CSS, p. ej. "(max-width: 766px)"
+ */
+const useMediaQuery = (query: string) => {
+    // Valor inicial leído en el primer render para evitar un parpadeo con la animación
+    const [coincide, setCoincide] = useState(() => window.matchMedia(query).matches)
+
+    useEffect(() => {
+        const mq = window.matchMedia(query)
+        const alCambiar = (e: MediaQueryListEvent) => setCoincide(e.matches)
+
+        mq.addEventListener("change", alCambiar)
+
+        // Limpieza al desmontar
+        return () => mq.removeEventListener("change", alCambiar)
+    }, [query])
+
+    return coincide
+}
+
 const projects = [
     {
         titulo: 'Reservalo.',
@@ -92,6 +121,8 @@ const projects = [
  * Sección de proyectos. Al hacer scroll hasta ella, el título y cada card
  * entran desde abajo con fundido y se quedan quietos. Cada card se anima
  * cuando llega a pantalla (las de la segunda fila, al bajar).
+ * En pantallas de 766px o menos las cards NO se animan: aparecen directamente
+ * (en el carrusel móvil las de fuera de pantalla ya están visibles al deslizar).
  * En pantallas pequeñas la lista es un carrusel horizontal con indicadores
  * (píldora turquesa para la card activa y puntos para el resto).
  * MotionConfig respeta la preferencia "reducir movimiento" del sistema.
@@ -102,6 +133,26 @@ export const Proyectos = () => {
 
     // Posición de la card activa (la más cercana al borde izquierdo del carrusel)
     const [activo, setActivo] = useState(0)
+
+    // true en pantallas de 766px o menos: ahí las cards no se animan
+    const sinMovimiento = useMediaQuery(QUERY_SIN_MOVIMIENTO)
+
+    /**
+     * animacionCard
+     * Props de animación de cada card. En ≤ 766px devuelve un objeto vacío:
+     * sin `initial` ni `whileInView`, la card se pinta ya visible y no se mueve.
+     * @param index Posición de la card (escalona el retraso en filas de 3 columnas)
+     */
+    const animacionCard = (index: number) =>
+        sinMovimiento
+            ? {}
+            : {
+                variants: subida,
+                custom: 0.1 + (index % 3) * 0.15, // el retraso escalona las cards de una misma fila
+                initial: "oculto",
+                whileInView: "visible",
+                viewport,
+            }
 
     /**
      * Actualiza la card activa al hacer scroll o cambiar el tamaño de la pantalla.
@@ -166,7 +217,7 @@ export const Proyectos = () => {
     return (
         <MotionConfig reducedMotion="user">
             <section className="proyectos" id="proyectos">
-                {/* Título: entra desde abajo con fundido */}
+                {/* Título: entra desde abajo con fundido (se mantiene en todos los tamaños) */}
                 <motion.h2 variants={subida} custom={0.1} initial="oculto" whileInView="visible" viewport={viewport}>
                     PROYEC<span>TOS.</span>
                 </motion.h2>
@@ -174,15 +225,11 @@ export const Proyectos = () => {
                 <ul className="grid-proyectos" ref={listaRef}>
                     {
                         projects.map((elemento, index) => (
-                            // El retraso escalona las cards de una misma fila (3 columnas)
+                            // En ≤ 766px animacionCard() devuelve {} y la card no se anima
                             <motion.li
                                 key={index}
                                 className={elemento.class}
-                                variants={subida}
-                                custom={0.1 + (index % 3) * 0.15}
-                                initial="oculto"
-                                whileInView="visible"
-                                viewport={viewport}
+                                {...animacionCard(index)}
                             >
                                 <img src={elemento.src} alt="" />
                                 <h3>{elemento.titulo}</h3>
