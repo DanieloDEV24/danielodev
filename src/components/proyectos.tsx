@@ -88,7 +88,7 @@ const projects = [
     {
         titulo: 'Distribuciones DanielSur.',
         descripcion: 'Web corporativa, distribuidor oficial de bebidas.',
-        estado: ESTADOS_PROYECTOS.Desarrollo,
+        estado: ESTADOS_PROYECTOS.Terminado,
         src: mockup4,
         class: 'proyecto4',
         stacks: ['React', 'TypeScript', 'Vite'],
