@@ -61,7 +61,7 @@ export const Herramientas = () => {
             <section className="herramientas" id="herramientas">
                 {/* Título: entra desde abajo con fundido */}
                 <motion.h2 variants={subida} custom={0.1} initial="oculto" whileInView="visible" viewport={viewport}>
-                    HERRAMIEN<span>TAS.</span>
+                    SKIL<span>LS.</span>
                 </motion.h2>
 
                 {/* Selector de pestañas: solo visible en móvil (lo muestra el CSS) */}
