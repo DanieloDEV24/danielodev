@@ -360,8 +360,8 @@
     }
 
     section.proyectos, section.sobreMi, section.herramientas, section.contacto, footer.footer-principal {
-        padding-left: 4rem;
-        padding-right: 4rem;
+        padding-left: 3rem;
+        padding-right: 3rem;
     }
 
     section.proyectos > ul.grid-proyectos {
@@ -588,8 +588,8 @@
     }
 
     section.proyectos, section.sobreMi, section.herramientas, section.contacto, footer.footer-principal {
-        padding-left: 4rem;
-        padding-right: 4rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
         gap: .7rem;
     }
 
@@ -754,8 +754,8 @@
 
 @media screen and (max-width: 840px) {
     section.proyectos, section.sobreMi, section.herramientas, section.contacto, footer.footer-principal {
-        padding-left: 3rem;
-        padding-right: 3rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 }
 
@@ -859,19 +859,12 @@
         width: 160px;
     }
 }
+
 /* =====================================================================
-   DESDE AQUÍ: sustituye en tu responsive.css todo lo que va desde
-   @media (max-width: 766px) hasta el final del archivo.
-
-   Tus valores de iconos y cartel están tal cual los tenías. Lo único
-   nuevo es .circulo-flecha (el sello): ahora también se mide desde el
-   CENTRO de la sección (top: calc(50% + Npx)), igual que el título, los
-   botones y los iconos, en lugar de desde el borde inferior.
-
-   - En el bloque de 766px se pone bottom: auto una sola vez; los bloques
-     más pequeños solo cambian top, width y height.
-   - Se han quitado todos los bottom del sello a partir de 766px.
-   - Requisitos: section.home con position: relative y sin transform.
+   A PARTIR DE AQUÍ (766px y menos):
+   Iconos, cartel y sello (.circulo-flecha) se miden desde el CENTRO de
+   la sección (top: calc(50% + Npx)). Requisitos: section.home con
+   position: relative y sin transform.
    ===================================================================== */
 
 @media screen and (max-width: 766px) {
@@ -881,7 +874,7 @@
     }
 
     section.proyectos > ul.grid-proyectos {
-        --pad-seccion: 3rem;
+        --pad-seccion: 2rem;
 
         display: flex;                         /* sustituye al grid de 4 columnas */
         grid-template-columns: none;           /* anula la rejilla anterior */
@@ -1186,9 +1179,8 @@
         gap: 2.5rem;
     }
 
+    /* Solo el margen: la rotación la sigue poniendo .inclinada desde el bloque de 900px */
     section.sobreMi .cards .card-docente {
-        z-index: 2;
-        transform: rotate(3deg) !important;
         margin-top: -2.5rem;
     }
 }
@@ -1222,7 +1214,7 @@
     }
 
     section.proyectos > ul.grid-proyectos {
-        --pad-seccion: 2rem;
+        --pad-seccion: 1.5rem;
     
     }
 
@@ -1285,8 +1277,8 @@
     }
 
     section.proyectos, section.sobreMi, section.herramientas, section.contacto, footer.footer-principal {
-        padding-left: 2rem;
-        padding-right: 2rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     section.herramientas ul.contenedor-herramientas li .stacks-herramientas span {
@@ -1376,7 +1368,7 @@
     }
 
     section.proyectos > ul.grid-proyectos {
-        --pad-seccion: 1.5rem;
+        --pad-seccion: 1.25rem;
     }
 
     section.proyectos > ul.grid-proyectos li {
@@ -1582,8 +1574,8 @@
     }
 
     section.proyectos, section.sobreMi, section.herramientas, section.contacto, footer.footer-principal {
-        padding-left: 1.7rem;
-        padding-right: 1.7rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 }
 
@@ -1660,7 +1652,3 @@
     }
 
 }
-
-
-
-
