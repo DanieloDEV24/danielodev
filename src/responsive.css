@@ -636,19 +636,28 @@
 
     section.sobreMi .cards .card-dev, section.sobreMi .cards .card-docente {
         width: 100%;
+        /* Transición suave de la inclinación (propiedad individual, no choca con el transform de motion) */
+        transition: rotate 0.5s ease-out;
     }
 
     section.sobreMi .cards .card-dev {
         z-index: 1;
-        transform: rotate(-3deg) !important ;
         padding-bottom: 3rem;
         margin-top: 2rem;
     }
 
     section.sobreMi .cards .card-docente {
         z-index: 2;
-        transform: rotate(3deg) !important ;
         margin-top: -1rem;
+    }
+
+    /* La inclinación solo existe en <= 900px y solo cuando la card ya ha llegado */
+    section.sobreMi .cards .card-dev.inclinada {
+        rotate: -3deg;
+    }
+
+    section.sobreMi .cards .card-docente.inclinada {
+        rotate: 3deg;
     }
 }
 
