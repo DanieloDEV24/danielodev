@@ -1121,6 +1121,7 @@
     section.contacto {
         padding-left: 0rem !important;
         padding-right: 0rem !important;
+        padding-top: 2rem !important;
     }
 
     section.contacto .contenedor-contacto {
